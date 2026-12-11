@@ -1,4 +1,4 @@
-# Apache / cPanel rules for https://rcpunecitylegends.org (static export, one folder per page: /events/index.html).
+# Apache / cPanel rules for https://rcpunecitylegends.in.net (static export, one folder per page: /events/index.html).
 # Upload this file to the ROOT of public_html (it is already inside godaddy-public_html.zip).
 
 Options -Indexes -MultiViews
@@ -13,12 +13,12 @@ RewriteRule ^\.well-known/ - [L]
 
 # 1a. www -> non-www (keeps https; one hop to the canonical address)
 RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://rcpunecitylegends.org%{REQUEST_URI} [L,R=301]
+RewriteRule ^ https://rcpunecitylegends.in.net%{REQUEST_URI} [L,R=301]
 
 # 1b. http -> https on the canonical host (also honours X-Forwarded-Proto for hosts that sit behind a proxy)
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-RewriteRule ^ https://rcpunecitylegends.org%{REQUEST_URI} [L,R=301]
+RewriteRule ^ https://rcpunecitylegends.in.net%{REQUEST_URI} [L,R=301]
 
 # 2. /index.html -> / and /events/index.html -> /events/
 RewriteCond %{THE_REQUEST} \s/+(.*?)index\.html[\s?] [NC]

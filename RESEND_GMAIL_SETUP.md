@@ -13,7 +13,7 @@ The configured destination is:
 ## One-time setup
 
 1. Create/sign in to a Resend account: https://resend.com
-2. Add `rcpunecitylegends.org` under **Domains** in Resend.
+2. Add `rcpunecitylegends.in.net` under **Domains** in Resend.
 3. Copy the DNS records shown by Resend into GoDaddy DNS and wait until the domain is verified.
 4. In Resend, create an API key with **Sending access**. Keep it private.
 5. From the project root, open PowerShell and link the Supabase project if not already linked:
@@ -27,9 +27,9 @@ The configured destination is:
 
    ```powershell
    npx supabase@latest secrets set RESEND_API_KEY='re_xxxxxxxxxxxxxxxxx'
-   npx supabase@latest secrets set RESEND_FROM_EMAIL='RC Pune City Legends <noreply@rcpunecitylegends.org>'
+   npx supabase@latest secrets set RESEND_FROM_EMAIL='RC Pune City Legends <noreply@rcpunecitylegends.in.net>'
    npx supabase@latest secrets set NOTIFY_EMAIL_TO='rcpunecitylegends@gmail.com'
-   npx supabase@latest secrets set ALLOWED_ORIGINS='https://rcpunecitylegends.org,https://www.rcpunecitylegends.org'
+   npx supabase@latest secrets set ALLOWED_ORIGINS='https://rcpunecitylegends.in.net,https://www.rcpunecitylegends.in.net'
    npx supabase@latest secrets set IP_HASH_SALT='replace-with-a-long-random-value'
    ```
 

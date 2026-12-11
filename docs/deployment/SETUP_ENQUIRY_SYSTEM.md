@@ -3,13 +3,13 @@
 All commands are for **Windows 11 + PowerShell** (the VS Code integrated terminal). Run them from the project root
 (the folder that contains `package.json`) unless stated otherwise.
 
-This is the detailed guide (Windows/PowerShell). `SUPABASE_CHECKLIST.md` is the short production checklist for https://rcpunecitylegends.org; website deployment to GoDaddy is in `DEPLOY.md`.
+This is the detailed guide (Windows/PowerShell). `SUPABASE_CHECKLIST.md` is the short production checklist for https://rcpunecitylegends.in.net; website deployment to GoDaddy is in `DEPLOY.md`.
 Nothing here pushes, commits or deploys the website.
 
 ## How it works
 
 ```
-Visitor's browser (static site: https://rcpunecitylegends.org on GoDaddy; localhost:3000 in development)
+Visitor's browser (static site: https://rcpunecitylegends.in.net on GoDaddy; localhost:3000 in development)
    |  POST https://<project-ref>.supabase.co/functions/v1/submit-enquiry
    v
 Supabase Edge Function  submit-enquiry     <- validates, blocks spam, rate-limits
@@ -109,16 +109,16 @@ select id from auth.users where email = 'admin@example.org';
 ## 5. Set up Resend (email notifications)
 
 1. Create an account at https://resend.com.
-2. **Domains > Add Domain** and enter `rcpunecitylegends.org`.
+2. **Domains > Add Domain** and enter `rcpunecitylegends.in.net`.
    Resend shows DNS records (SPF / DKIM). Add them in GoDaddy DNS and click **Verify** (can take minutes to hours). Step-by-step: `SUPABASE_CHECKLIST.md`, section 6.
    Only a verified domain can send to the club's inbox from your own address.
 3. **API Keys > Create API Key**, permission **Sending access**. Copy it once; it starts with `re_`. It is **confidential**.
-4. Decide the sender: a name and an address on the verified domain, for the club: `RC Pune City Legends <noreply@rcpunecitylegends.org>`.
+4. Decide the sender: a name and an address on the verified domain, for the club: `RC Pune City Legends <noreply@rcpunecitylegends.in.net>`.
 5. Decide where notifications go: the club's inbox (`NOTIFY_EMAIL_TO`). Several addresses can be comma-separated.
 
 Until a domain is verified, Resend's built-in test sender (`onboarding@resend.dev`) can normally only deliver to the address that owns the Resend account (check Resend's current docs). That is fine for a first test.
 
-> The notification address (`rcpunecitylegends@gmail.com`) and sender (`noreply@rcpunecitylegends.org`) are not written in the code. You set them as secrets below.
+> The notification address (`rcpunecitylegends@gmail.com`) and sender (`noreply@rcpunecitylegends.in.net`) are not written in the code. You set them as secrets below.
 
 ## 6. Set the Edge Function secrets (confidential values go here, not in the website)
 
@@ -126,10 +126,10 @@ Single quotes keep PowerShell from interpreting special characters.
 
 ```powershell
 supabase secrets set RESEND_API_KEY='re_xxxxxxxxxxxxxxxxxxxx'
-supabase secrets set RESEND_FROM_EMAIL='RC Pune City Legends <noreply@rcpunecitylegends.org>'
+supabase secrets set RESEND_FROM_EMAIL='RC Pune City Legends <noreply@rcpunecitylegends.in.net>'
 supabase secrets set NOTIFY_EMAIL_TO='rcpunecitylegends@gmail.com'
 supabase secrets set IP_HASH_SALT='any-long-random-text-you-invent'
-supabase secrets set ALLOWED_ORIGINS='https://rcpunecitylegends.org,https://www.rcpunecitylegends.org'
+supabase secrets set ALLOWED_ORIGINS='https://rcpunecitylegends.in.net,https://www.rcpunecitylegends.in.net'
 supabase secrets list
 ```
 
@@ -164,7 +164,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-or-publishable-key
 ```
 
-For the live site put the same two values (plus `NEXT_PUBLIC_SITE_URL=https://rcpunecitylegends.org`) in `.env.production` before `npm run build`.
+For the live site put the same two values (plus `NEXT_PUBLIC_SITE_URL=https://rcpunecitylegends.in.net`) in `.env.production` before `npm run build`.
 
 Stop and restart the dev server after any change to `.env.local` (`Ctrl+C`, then `npm run dev`); Next.js reads it only at start-up.
 `.env.local` is in `.gitignore`.
@@ -211,7 +211,7 @@ npm run build
 ## 10. Production
 
 The website is deployed by hand to GoDaddy cPanel (`DEPLOY.md`); there is no GitHub Pages deployment and no deploy workflow. The two public values must be in
-`.env.production` when you run `npm run build` (they are baked into the JavaScript), and `ALLOWED_ORIGINS` must contain `https://rcpunecitylegends.org` (step 6).
+`.env.production` when you run `npm run build` (they are baked into the JavaScript), and `ALLOWED_ORIGINS` must contain `https://rcpunecitylegends.in.net` (step 6).
 
 ## Troubleshooting
 

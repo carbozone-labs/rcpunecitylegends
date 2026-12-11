@@ -4,7 +4,7 @@ Ye site ek **static export** hai: `npm run build` se `out/` folder banta hai, au
 Node server ki zarurat nahi. Plan: Hostinger Web/Premium/Business shared hosting kaafi hai (LiteSpeed server, `.htaccess` chalta hai).
 
 > Is project mein `public/.htaccess` Hostinger (LiteSpeed) ke liye already fix kiya gaya hai (`<If>` block hata diya gaya hai).
-> Domain `rcpunecitylegends.org` ke liye set hai. Agar koi aur domain lo to neeche "Alag domain" section dekho.
+> Domain `rcpunecitylegends.in.net` ke liye set hai. Agar koi aur domain lo to neeche "Alag domain" section dekho.
 
 ---
 
@@ -17,7 +17,7 @@ Detail: `SUPABASE_CHECKLIST.md`. Short mein:
 1. supabase.com par project banao. SQL Editor mein `supabase/migrations/20261108000000_create_enquiries.sql` paste karke Run karo.
 2. Edge Function deploy karo: `supabase login`, `supabase link --project-ref <PROJECT-REF>`, `supabase functions deploy submit-enquiry`.
 3. Supabase > Edge Functions > Secrets mein ye 5 daalo: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `NOTIFY_EMAIL_TO`, `ALLOWED_ORIGINS`
-   (= `https://rcpunecitylegends.org,https://www.rcpunecitylegends.org`), `IP_HASH_SALT`.
+   (= `https://rcpunecitylegends.in.net,https://www.rcpunecitylegends.in.net`), `IP_HASH_SALT`.
 4. Resend mein domain verify karo. **Dhyan:** Resend jo DNS records de (SPF/DKIM/MX), unhe wahin add karo jahan tumhare domain ke
    **nameservers** point karte hain. Agar nameservers Hostinger par hain to Hostinger hPanel > Domains > DNS / Nameservers > DNS Zone Editor mein,
    BigRock mein nahi.
@@ -25,7 +25,7 @@ Detail: `SUPABASE_CHECKLIST.md`. Short mein:
 ## Step 2: Asli keys daalo
 `.env.production` kholo aur ye 3 values sahi karo (teeno PUBLIC values hain):
 ```
-NEXT_PUBLIC_SITE_URL=https://rcpunecitylegends.org
+NEXT_PUBLIC_SITE_URL=https://rcpunecitylegends.in.net
 NEXT_PUBLIC_SUPABASE_URL=https://<PROJECT-REF>.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon public key>
 ```
@@ -59,21 +59,21 @@ hPanel > **Security > SSL** mein domain ke liye free SSL install/activate karo, 
 SSL chalne ke baad hi `.htaccess` ke redirects test karo (warna redirect loop aa sakta hai).
 
 ## Step 7: Test
-- `http://www.rcpunecitylegends.org` aakhir mein `https://rcpunecitylegends.org/` par pahunche.
+- `http://www.rcpunecitylegends.in.net` aakhir mein `https://rcpunecitylegends.in.net/` par pahunche.
 - `/events`, `/team`, `/contact`, `/join` khulein. Koi galat URL par LEGENDS 404 page dikhe.
-- `/sitemap.xml` aur `/robots.txt` mein `https://rcpunecitylegends.org` ho.
+- `/sitemap.xml` aur `/robots.txt` mein `https://rcpunecitylegends.in.net` ho.
 - `/contact` se ek **test enquiry** bhejo: Supabase > Table Editor > `enquiries` mein row aaye, `rcpunecitylegends@gmail.com` par email aaye
   (pehli baar Spam dekho). Test row delete kar do.
-- Phir `https://rcpunecitylegends.org/sitemap.xml` Google Search Console mein submit karo.
+- Phir `https://rcpunecitylegends.in.net/sitemap.xml` Google Search Console mein submit karo.
 
 ## Baad mein update karna
 Content badlo, `npm run build` chalao, `public_html` se purana `_next/` folder delete karo, naya `out/` content upload karo.
 Detail: `HOW_TO_UPDATE.md`.
 
 ## Alag domain lena ho to (jaise racpunecitylegends.in)
-`rcpunecitylegends.org` in 4 jagah hai, sabko naye domain se badlo, phir rebuild:
+`rcpunecitylegends.in.net` in 4 jagah hai, sabko naye domain se badlo, phir rebuild:
 1. `.env.production` mein `NEXT_PUBLIC_SITE_URL`
-2. `public/.htaccess` mein 2 redirect lines (`https://rcpunecitylegends.org%{REQUEST_URI}`)
+2. `public/.htaccess` mein 2 redirect lines (`https://rcpunecitylegends.in.net%{REQUEST_URI}`)
 3. Supabase secrets: `ALLOWED_ORIGINS` aur `RESEND_FROM_EMAIL`
 4. Resend mein naya domain verify karo
 

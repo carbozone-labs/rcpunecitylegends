@@ -1,10 +1,10 @@
 > **Hostinger par host kar rahe ho? `HOSTINGER_DEPLOY.md` padho.** Ye file GoDaddy cPanel ke liye likhi gayi thi; build aur smoke-test ke steps dono mein same hain.
 
-# Deploying to GoDaddy (cPanel, static hosting): https://rcpunecitylegends.org
+# Deploying to GoDaddy (cPanel, static hosting): https://rcpunecitylegends.in.net
 
 The website is a **static export**: `npm run build` writes plain HTML, CSS, JS and images into the `out/` folder, and that
 folder is all GoDaddy needs. There is no Node server on the host. The enquiry form talks directly to Supabase
-(see `SUPABASE_CHECKLIST.md`). Canonical address: `https://rcpunecitylegends.org` (no `www`; `www` and `http` redirect to it).
+(see `SUPABASE_CHECKLIST.md`). Canonical address: `https://rcpunecitylegends.in.net` (no `www`; `www` and `http` redirect to it).
 
 ## 1. Build the site (on your computer)
 
@@ -12,7 +12,7 @@ folder is all GoDaddy needs. There is no Node server on the host. The enquiry fo
 
    | Variable | Value |
    | -------- | ----- |
-   | `NEXT_PUBLIC_SITE_URL` | `https://rcpunecitylegends.org` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://rcpunecitylegends.in.net` |
    | `NEXT_PUBLIC_SUPABASE_URL` | Supabase > Project Settings > API > Project URL |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase > Project Settings > API > `anon` / publishable key |
 
@@ -38,19 +38,19 @@ folder is all GoDaddy needs. There is no Node server on the host. The enquiry fo
 
 ## 3. Domain, SSL and redirects
 
-1. Point the domain to the hosting (if the domain is registered at GoDaddy and the hosting is in the same account this is automatic). `rcpunecitylegends.org` must be the hosting's **primary domain** (or an addon domain whose document root is `public_html`).
-2. Make sure a `www` record exists (cPanel > **Domains** shows `www.rcpunecitylegends.org` automatically for a primary domain) so the `www` > non-`www` redirect has something to answer.
-3. **SSL:** cPanel > **SSL/TLS Status** > select the domain and `www` > **Run AutoSSL** (free). If GoDaddy sells you an SSL plan instead, install that. Wait until the padlock works on `https://rcpunecitylegends.org` **before** relying on the redirect rules.
+1. Point the domain to the hosting (if the domain is registered at GoDaddy and the hosting is in the same account this is automatic). `rcpunecitylegends.in.net` must be the hosting's **primary domain** (or an addon domain whose document root is `public_html`).
+2. Make sure a `www` record exists (cPanel > **Domains** shows `www.rcpunecitylegends.in.net` automatically for a primary domain) so the `www` > non-`www` redirect has something to answer.
+3. **SSL:** cPanel > **SSL/TLS Status** > select the domain and `www` > **Run AutoSSL** (free). If GoDaddy sells you an SSL plan instead, install that. Wait until the padlock works on `https://rcpunecitylegends.in.net` **before** relying on the redirect rules.
 4. `.htaccess` then does the rest: `http` > `https`, `www` > non-`www` (one 301 hop), `/index.html` > `/`, clean URLs (`/events`, `/team/<slug>` with no `.html`), and the custom `404.html`. It leaves `/.well-known/` alone so SSL renewals keep working.
 
 ## 4. Smoke test after upload
 
-- `http://www.rcpunecitylegends.org` ends on `https://rcpunecitylegends.org/`.
+- `http://www.rcpunecitylegends.in.net` ends on `https://rcpunecitylegends.in.net/`.
 - `/events`, `/team`, `/contact` open (Apache adds the trailing slash); `/team/some-person-that-does-not-exist` shows the LEGENDS 404 page with a 404 status.
-- `/sitemap.xml` and `/robots.txt` show `https://rcpunecitylegends.org` addresses.
+- `/sitemap.xml` and `/robots.txt` show `https://rcpunecitylegends.in.net` addresses.
 - Images, fonts and the logo load; the Instagram link in the footer opens the club account.
 - Send a **test enquiry** from `/contact` and check: the row appears in Supabase (Table Editor > `enquiries`), the email reaches `rcpunecitylegends@gmail.com`, and `notification_status` is `sent`. Delete the test row afterwards.
-- Then submit `https://rcpunecitylegends.org/sitemap.xml` to Google Search Console.
+- Then submit `https://rcpunecitylegends.in.net/sitemap.xml` to Google Search Console.
 
 ## 5. Backend (one-time, not on GoDaddy)
 
@@ -66,4 +66,4 @@ The database table, the Edge Function, its secrets and the Resend domain verific
 | Pages work but styling/images are missing | `_next/` or `images/` was not uploaded, or was uploaded into a sub-folder. |
 | Old content still shows | Hard refresh (Ctrl+F5); `.html` is served with `no-cache`, images are cached 30 days. |
 | Form says "temporarily unavailable" | The build was made without real `NEXT_PUBLIC_SUPABASE_*` values. Fix `.env.production`, rebuild, re-upload. |
-| Form says "This website is not allowed to send enquiries" | `ALLOWED_ORIGINS` in Supabase does not contain `https://rcpunecitylegends.org`. |
+| Form says "This website is not allowed to send enquiries" | `ALLOWED_ORIGINS` in Supabase does not contain `https://rcpunecitylegends.in.net`. |

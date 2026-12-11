@@ -42,7 +42,7 @@ function Run([string]$what, [scriptblock]$cmd) {
 Write-Host "`n=== RC Pune City Legends: keys setup ===`n" -ForegroundColor Green
 
 # ---- 1. Collect values -------------------------------------------------------------------------------------------
-$domain = (Ask "Final domain (without https://)" "rcpunecitylegends.org").ToLower() -replace '^https?://', '' -replace '/+$', ''
+$domain = (Ask "Final domain (without https://)" "rcpunecitylegends.in.net").ToLower() -replace '^https?://', '' -replace '/+$', ''
 $supaUrl = Ask "Supabase Project URL (Supabase > Project Settings > API), like https://abcdxyz.supabase.co"
 if ($supaUrl -match '^https://([a-z0-9]+)\.supabase\.co/?$') { $projectRef = $Matches[1] } else { throw "That does not look like a Supabase Project URL." }
 $supaUrl = $supaUrl.TrimEnd('/')

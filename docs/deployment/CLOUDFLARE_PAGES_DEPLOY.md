@@ -55,8 +55,8 @@ function. To make enquiries work:
 3. Configure the function's server-side secrets in Supabase, not Cloudflare:
    `RESEND_API_KEY` (optional if email notifications are not needed),
    `RESEND_FROM_EMAIL`, `NOTIFY_EMAIL_TO`, `IP_HASH_SALT`, and `ALLOWED_ORIGINS`.
-4. Set `ALLOWED_ORIGINS` to the exact deployed Pages origin, e.g.
-   `https://rcpunecitylegends.pages.dev`.
+4. Set `ALLOWED_ORIGINS` to the exact deployed custom-domain origin:
+   `https://rcpunecitylegends.in.net`. If you also use the Pages preview hostname, include it as a separate comma-separated origin only if the function's validation code supports that format.
 
 See `SETUP_ENQUIRY_SYSTEM.md` for the complete Supabase/Resend instructions. Supabase service
 role credentials are provided to Edge Functions by Supabase and must never be added to the
@@ -74,11 +74,24 @@ After deployment, test:
 - `/sitemap.xml` and `/robots.txt`
 - Enquiry form after the Supabase Edge Function is configured
 
-## 6. Domain later (optional)
+## 6. Connect the purchased custom domain
 
-You can publish immediately on the free `*.pages.dev` hostname. Buying a domain is optional.
-If you purchase one later, add it under **Pages → Custom domains** and follow Cloudflare's DNS
-instructions. Domain registration/renewal is separate from Cloudflare Pages hosting.
+The intended production hostname is `https://rcpunecitylegends.in.net`.
+
+1. In Cloudflare, open **Workers & Pages → rcpunecitylegends → Custom domains**.
+2. Choose **Set up a custom domain** and enter `rcpunecitylegends.in.net`.
+3. Follow the exact DNS/nameserver instructions shown by Cloudflare for this domain. Do not reuse nameservers from another domain/zone.
+4. If Cloudflare asks you to add the domain as a DNS zone and change nameservers at BigRock, first review/import existing DNS records. Do not change nameservers until you have checked whether the domain has any email or other DNS records that must be preserved.
+5. Wait until Cloudflare reports the custom domain as active and its SSL certificate is ready.
+6. In Cloudflare Pages → **Settings → Environment variables → Production**, set:
+   `NEXT_PUBLIC_SITE_URL=https://rcpunecitylegends.in.net`
+7. Trigger a fresh production deployment. `src/lib/site.ts` uses this variable to generate canonical metadata, `robots.txt`, the sitemap, and organization structured data.
+8. Verify:
+   - `https://rcpunecitylegends.in.net/`
+   - `https://rcpunecitylegends.in.net/robots.txt`
+   - `https://rcpunecitylegends.in.net/sitemap.xml`
+
+Keep the `*.pages.dev` address as a deployment/preview hostname if desired. The custom domain and DNS registration are separate from Cloudflare Pages hosting. The domain registration is with BigRock; Cloudflare Pages continues to serve the site.
 
 ## Static hosting note
 

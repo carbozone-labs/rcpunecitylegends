@@ -1,6 +1,6 @@
 # Supabase + Resend checklist (no secret values in this file)
 
-Website: `https://rcpunecitylegends.org`. Everything below is done **by the club owner** in Supabase, Resend and GoDaddy.
+Website: `https://rcpunecitylegends.in.net`. Everything below is done **by the club owner** in Supabase, Resend and GoDaddy.
 Longer explanations and a Windows/PowerShell walkthrough: `SETUP_ENQUIRY_SYSTEM.md`.
 
 ## 1. Database table (`public.enquiries`)
@@ -31,9 +31,9 @@ The website calls `https://<PROJECT-REF>.supabase.co/functions/v1/submit-enquiry
 | Secret name | Value | Secret? |
 | ----------- | ----- | ------- |
 | `RESEND_API_KEY` | Resend > API Keys > Create (Sending access). Starts with `re_` | **YES, confidential** |
-| `RESEND_FROM_EMAIL` | `RC Pune City Legends <noreply@rcpunecitylegends.org>` (a plain `noreply@rcpunecitylegends.org` also works) | no |
+| `RESEND_FROM_EMAIL` | `RC Pune City Legends <noreply@rcpunecitylegends.in.net>` (a plain `noreply@rcpunecitylegends.in.net` also works) | no |
 | `NOTIFY_EMAIL_TO` | `rcpunecitylegends@gmail.com` | no |
-| `ALLOWED_ORIGINS` | `https://rcpunecitylegends.org,https://www.rcpunecitylegends.org` | no |
+| `ALLOWED_ORIGINS` | `https://rcpunecitylegends.in.net,https://www.rcpunecitylegends.in.net` | no |
 | `IP_HASH_SALT` | any long random text you invent (used to hash visitor IPs for rate limiting) | yes, keep private |
 
 `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided to the function automatically. **Do not set them, and never copy the
@@ -56,13 +56,13 @@ If Resend is not configured the enquiry is still saved, with `notification_statu
 - Protection comes from the function itself: origin check, 20 KB size limit, server-side validation, honeypot, 1.5 s time trap, rate limits (5 per IP, 3 per email, 100 total per hour), retry-safe submission id.
 - If you ever see `401 Invalid JWT`, the function was deployed without the config: redeploy with `supabase functions deploy submit-enquiry --no-verify-jwt`.
 
-## 6. Resend: verify rcpunecitylegends.org (required before real email works)
+## 6. Resend: verify rcpunecitylegends.in.net (required before real email works)
 
-Resend refuses to send from a domain it has not verified, so until this is done `noreply@rcpunecitylegends.org` will fail (the enquiry is still saved; `notification_status` becomes `failed`).
+Resend refuses to send from a domain it has not verified, so until this is done `noreply@rcpunecitylegends.in.net` will fail (the enquiry is still saved; `notification_status` becomes `failed`).
 
-1. resend.com > **Domains** > **Add Domain** > `rcpunecitylegends.org` (pick a region close to India if offered).
+1. resend.com > **Domains** > **Add Domain** > `rcpunecitylegends.in.net` (pick a region close to India if offered).
 2. Resend shows DNS records (typically an SPF `TXT`, a DKIM `TXT`/`CNAME`, and an `MX` for the bounce sub-domain). Copy them exactly as shown.
-3. GoDaddy > **My Products > Domains > rcpunecitylegends.org > DNS (Manage DNS)** > **Add New Record** for each one. In GoDaddy the **Name/Host** field takes only the part before the domain
+3. GoDaddy > **My Products > Domains > rcpunecitylegends.in.net > DNS (Manage DNS)** > **Add New Record** for each one. In GoDaddy the **Name/Host** field takes only the part before the domain
    (for example `resend._domainkey`, `send`), not the full name. Do not delete existing records; if an SPF record already exists, merge instead of adding a second one.
 4. Back in Resend click **Verify DNS Records**. It can take minutes to a few hours. Wait for status **Verified**.
 5. Create the API key (Sending access), then set `RESEND_API_KEY` in Supabase (section 3).
@@ -72,4 +72,4 @@ Resend refuses to send from a domain it has not verified, so until this is done 
 
 - [ ] Table exists, RLS on  - [ ] Function deployed  - [ ] 5 secrets set  - [ ] Resend domain Verified
 - [ ] `.env.production` holds the real Project URL and anon key, site rebuilt and re-uploaded
-- [ ] Test enquiry from https://rcpunecitylegends.org/contact: row stored, email received, `notification_status = sent`. Delete the test row.
+- [ ] Test enquiry from https://rcpunecitylegends.in.net/contact: row stored, email received, `notification_status = sent`. Delete the test row.
